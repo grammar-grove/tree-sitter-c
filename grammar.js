@@ -147,7 +147,7 @@ const cGrammar = grammar({
         preprocessor("define"),
         field("name", $.identifier),
         field("value", optional($.preproc_arg)),
-        token.immediate(/\r?\n/),
+        token.immediate(/[ \t]*\r?\n/),
       ),
 
     preproc_function_def: ($) =>
@@ -156,7 +156,7 @@ const cGrammar = grammar({
         field("name", $.identifier),
         field("parameters", $.preproc_params),
         field("value", optional($.preproc_arg)),
-        token.immediate(/\r?\n/),
+        token.immediate(/[ \t]*\r?\n/),
       ),
 
     preproc_params: ($) => seq(token.immediate("("), commaSep(choice($.identifier, "...")), ")"),
@@ -165,7 +165,7 @@ const cGrammar = grammar({
       seq(
         field("directive", $.preproc_directive),
         field("argument", optional($.preproc_arg)),
-        token.immediate(/\r?\n/),
+        token.immediate(/[ \t]*\r?\n/),
       ),
 
     ...preprocIf("", ($) => $._block_item),
