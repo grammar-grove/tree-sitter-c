@@ -222,6 +222,10 @@
       {
         "type": "update_expression",
         "named": true
+      },
+      {
+        "type": "va_arg_expression",
+        "named": true
       }
     ]
   },
@@ -299,6 +303,10 @@
     "type": "type_specifier",
     "named": true,
     "subtypes": [
+      {
+        "type": "atomic_type_specifier",
+        "named": true
+      },
       {
         "type": "bit_int_specifier",
         "named": true
@@ -656,6 +664,22 @@
         "types": [
           {
             "type": "expression",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "atomic_type_specifier",
+    "named": true,
+    "fields": {
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type_descriptor",
             "named": true
           }
         ]
@@ -1191,6 +1215,10 @@
           "named": true
         },
         {
+          "type": "preproc_cplusplus_guard",
+          "named": true
+        },
+        {
           "type": "preproc_def",
           "named": true
         },
@@ -1403,6 +1431,10 @@
         },
         {
           "type": "preproc_call",
+          "named": true
+        },
+        {
+          "type": "preproc_cplusplus_guard",
           "named": true
         },
         {
@@ -2274,6 +2306,16 @@
           }
         ]
       }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "attribute_specifier",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -2930,6 +2972,10 @@
           "named": true
         },
         {
+          "type": "preproc_cplusplus_guard",
+          "named": true
+        },
+        {
           "type": "preproc_def",
           "named": true
         },
@@ -3034,6 +3080,10 @@
           "named": true
         },
         {
+          "type": "preproc_cplusplus_guard",
+          "named": true
+        },
+        {
           "type": "preproc_def",
           "named": true
         },
@@ -3106,6 +3156,10 @@
         },
         {
           "type": "preproc_call",
+          "named": true
+        },
+        {
+          "type": "preproc_cplusplus_guard",
           "named": true
         },
         {
@@ -3277,6 +3331,10 @@
           "named": true
         },
         {
+          "type": "preproc_cplusplus_guard",
+          "named": true
+        },
+        {
           "type": "preproc_def",
           "named": true
         },
@@ -3378,6 +3436,10 @@
         },
         {
           "type": "preproc_call",
+          "named": true
+        },
+        {
+          "type": "preproc_cplusplus_guard",
           "named": true
         },
         {
@@ -3849,6 +3911,10 @@
           "named": true
         },
         {
+          "type": "preproc_cplusplus_guard",
+          "named": true
+        },
+        {
           "type": "preproc_def",
           "named": true
         },
@@ -4108,6 +4174,32 @@
           {
             "type": "--",
             "named": false
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "va_arg_expression",
+    "named": true,
+    "fields": {
+      "list": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type_descriptor",
+            "named": true
           }
         ]
       }
@@ -4706,6 +4798,10 @@
     "named": true
   },
   {
+    "type": "preproc_cplusplus_guard",
+    "named": true
+  },
+  {
     "type": "preproc_directive",
     "named": true
   },
@@ -4807,6 +4903,10 @@
   },
   {
     "type": "unsigned",
+    "named": false
+  },
+  {
+    "type": "va_arg",
     "named": false
   },
   {

@@ -93,5 +93,47 @@
         ])
     ]) @definition.variable)
 
+; The same three rules for a header whose declarations sit inside its include guard.
+(translation_unit
+  (preproc_ifdef
+  (declaration
+    (storage_class_specifier "extern")
+    declarator: [
+      (identifier) @ignore
+      (init_declarator
+        declarator: (identifier) @ignore)
+      (array_declarator
+        declarator: (identifier) @ignore)
+    ])))
+
+(translation_unit
+  (preproc_ifdef
+  (declaration
+    (type_qualifier "const")
+    declarator: [
+      (identifier) @name
+      (init_declarator
+        declarator: (identifier) @name)
+    ]) @definition.constant))
+
+(translation_unit
+  (preproc_ifdef
+  (declaration
+    declarator: [
+      (identifier) @name
+      (pointer_declarator
+        declarator: (identifier) @name)
+      (array_declarator
+        declarator: (identifier) @name)
+      (init_declarator
+        declarator: [
+          (identifier) @name
+          (pointer_declarator
+            declarator: (identifier) @name)
+          (array_declarator
+            declarator: (identifier) @name)
+        ])
+    ]) @definition.variable))
+
 (call_expression
   function: (identifier) @name) @reference.call

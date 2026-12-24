@@ -78,3 +78,23 @@ void f(unsigned long v2);
     (function_declarator
       (identifier)
       (parameter_list (parameter_declaration (sized_type_specifier) (identifier))))))
+
+================================================================================
+Atomic type specifier
+================================================================================
+
+_Atomic(int) counter;
+_Atomic int flag;
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (declaration
+    (atomic_type_specifier
+      (type_descriptor
+        (primitive_type)))
+    (identifier))
+  (declaration
+    (type_qualifier)
+    (primitive_type)
+    (identifier)))

@@ -652,3 +652,47 @@ Object-like macro with no value before another #define
     (identifier))
   (preproc_def
     (identifier)))
+
+================================================================================
+Linkage wrapper guarded for C++
+================================================================================
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+int f(void);
+
+#if defined(__cplusplus)
+}
+#endif /* __cplusplus */
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (preproc_cplusplus_guard)
+  (declaration
+    (primitive_type)
+    (function_declarator
+      (identifier)
+      (parameter_list
+        (parameter_declaration
+          (primitive_type)))))
+  (preproc_cplusplus_guard)
+  (comment))
+
+================================================================================
+Named variadic macro parameter
+================================================================================
+
+#define LOG(fmt, args...) printf(fmt, ##args)
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (preproc_function_def
+    (identifier)
+    (preproc_params
+      (identifier)
+      (identifier))
+    (preproc_arg)))

@@ -33,6 +33,7 @@
 "__typeof_unqual__" @keyword
 "_BitInt" @keyword
 "_Pragma" @keyword
+"va_arg" @function
 
 "#define" @keyword
 "#elif" @keyword
@@ -43,6 +44,7 @@
 "#ifndef" @keyword
 "#include" @keyword
 (preproc_directive) @keyword
+(preproc_cplusplus_guard) @keyword
 
 "=" @operator
 "+=" @operator

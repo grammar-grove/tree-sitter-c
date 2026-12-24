@@ -1411,3 +1411,21 @@ void foo (int a[static 10]);
           (array_declarator
             (identifier)
             (number_literal)))))))
+
+================================================================================
+Attribute between a declarator and its initializer
+================================================================================
+
+int x __attribute__((unused)) = 0;
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (declaration
+    (primitive_type)
+    (init_declarator
+      (identifier)
+      (attribute_specifier
+        (argument_list
+          (identifier)))
+      (number_literal))))

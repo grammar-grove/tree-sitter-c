@@ -104,6 +104,7 @@ const cGrammar = grammar({
         $.preproc_function_def,
         $.preproc_call,
         $.pragma_operator,
+        $.preproc_cplusplus_guard,
       ),
 
     _block_item: ($) =>
@@ -123,6 +124,7 @@ const cGrammar = grammar({
         $.preproc_function_def,
         $.preproc_call,
         $.pragma_operator,
+        $.preproc_cplusplus_guard,
       ),
 
     // Preprocesser
@@ -159,7 +161,18 @@ const cGrammar = grammar({
         token.immediate(/[ \t]*\r?\n/),
       ),
 
-    preproc_params: ($) => seq(token.immediate("("), commaSep(choice($.identifier, "...")), ")"),
+    // `args...` is the GNU spelling of a named variable argument list
+    preproc_params: ($) =>
+      seq(token.immediate("("), commaSep(choice($.identifier, seq($.identifier, "..."), "...")), ")"),
+
+    // The halves of a `#ifdef __cplusplus` / `extern "C" {` / `#endif` wrapper. Its braces are
+    // split across two conditionals, so each half is one token.
+    preproc_cplusplus_guard: (_) => {
+      const gap = /([ \t\r\n]|\/\/[^\n]*\n|\/\*([^*]|\*+[^*/])*\*+\/)*/;
+      const condition = /#[ \t]*(ifdef[ \t]+__cplusplus|if[ \t]+defined[ \t]*\(?[ \t]*__cplusplus[ \t]*\)?)/;
+      const body = choice(seq("extern", gap, '"C"', gap, "{"), "}");
+      return token(seq(condition, gap, body, gap, /#[ \t]*endif/));
+    },
 
     preproc_call: ($) =>
       seq(
@@ -573,7 +586,12 @@ const cGrammar = grammar({
       ),
 
     init_declarator: ($) =>
-      seq(field("declarator", $._declarator), "=", field("value", choice($.initializer_list, $.expression))),
+      seq(
+        field("declarator", $._declarator),
+        repeat($.attribute_specifier),
+        "=",
+        field("value", choice($.initializer_list, $.expression)),
+      ),
 
     compound_statement: ($) => seq("{", repeat($._block_item), "}"),
 
@@ -615,6 +633,7 @@ const cGrammar = grammar({
         $.union_specifier,
         $.enum_specifier,
         $.typeof_specifier,
+        $.atomic_type_specifier,
         $.bit_int_specifier,
         $.macro_type_specifier,
         $.sized_type_specifier,
@@ -630,6 +649,9 @@ const cGrammar = grammar({
         choice($.type_descriptor, $.expression),
         ")",
       ),
+
+    // `_Atomic(T)`; without the parentheses `_Atomic` is a qualifier
+    atomic_type_specifier: ($) => seq("_Atomic", "(", field("type", $.type_descriptor), ")"),
 
     // C23 bit-precise integers: _BitInt(N), unsigned _BitInt(N)
     bit_int_specifier: ($) => seq("_BitInt", "(", $.expression, ")"),
@@ -917,6 +939,7 @@ const cGrammar = grammar({
         $.sizeof_expression,
         $.alignof_expression,
         $.offsetof_expression,
+        $.va_arg_expression,
         $.generic_expression,
         $.subscript_expression,
         $.call_expression,
@@ -1045,6 +1068,10 @@ const cGrammar = grammar({
           seq("(", field("type", $.type_descriptor), ")"),
         ),
       ),
+
+    // `va_arg` takes a type name, which is not an expression
+    va_arg_expression: ($) =>
+      seq("va_arg", "(", field("list", $.expression), ",", field("type", $.type_descriptor), ")"),
 
     offsetof_expression: ($) =>
       prec(
