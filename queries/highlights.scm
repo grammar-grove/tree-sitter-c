@@ -26,6 +26,13 @@
 "volatile" @keyword
 "while" @keyword
 "goto" @keyword
+"typeof" @keyword
+"typeof_unqual" @keyword
+"__typeof__" @keyword
+"__typeof" @keyword
+"__typeof_unqual__" @keyword
+"_BitInt" @keyword
+"_Pragma" @keyword
 
 "#define" @keyword
 "#elif" @keyword
@@ -79,8 +86,6 @@
 
 "?" @operator
 ":" @operator
-
-
 
 "." @delimiter
 ";" @delimiter
