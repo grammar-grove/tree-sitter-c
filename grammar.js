@@ -1269,8 +1269,8 @@ const cGrammar = grammar({
     macro_type_specifier: ($) =>
       prec.dynamic(-1, seq(field("name", $.identifier), "(", field("type", $.type_descriptor), ")")),
 
-    // http://stackoverflow.com/questions/13014947/regex-to-match-a-c-style-multiline-comment/36328890#36328890
-    comment: (_) => token(choice(seq("//", /(\\+(.|\r?\n)|[^\\\n])*/), seq("/*", /[^*]*\*+([^/*][^*]*\*+)*/, "/"))),
+    // C11 6.4.9: a block comment ends at the first `*/`; block comments do not nest.
+    comment: (_) => token(choice(seq("//", /(\\+(.|\r?\n)|[^\\\n])*/), seq("/*", /([^*]|\*+[^*/])*\*+/, "/"))),
   },
 });
 
