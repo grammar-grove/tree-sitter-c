@@ -1131,7 +1131,13 @@ const cGrammar = grammar({
       ),
 
     compound_literal_expression: ($) =>
-      seq("(", field("type", $.type_descriptor), ")", field("value", $.initializer_list)),
+      seq(
+        "(",
+        field("storage_class", repeat($.storage_class_specifier)),
+        field("type", $.type_descriptor),
+        ")",
+        field("value", $.initializer_list),
+      ),
 
     parenthesized_expression: ($) => seq("(", choice($.expression, $.comma_expression, $.compound_statement), ")"),
 
