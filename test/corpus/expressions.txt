@@ -1547,3 +1547,27 @@ int x = va_arg(ap, char *);
         (type_descriptor
           (primitive_type)
           (abstract_pointer_declarator))))))
+
+================================================================================
+sizeof of a call through a parenthesized name
+================================================================================
+
+int main() {
+  sizeof(foo)();
+}
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (function_definition
+    (primitive_type)
+    (function_declarator
+      (identifier)
+      (parameter_list))
+    (compound_statement
+      (expression_statement
+        (sizeof_expression
+          (call_expression
+            (parenthesized_expression
+              (identifier))
+            (argument_list)))))))

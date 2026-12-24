@@ -98,3 +98,24 @@ _Atomic int flag;
     (type_qualifier)
     (primitive_type)
     (identifier)))
+
+================================================================================
+wchar_t is primitive and char64_t is not
+================================================================================
+
+wchar_t wide;
+char32_t code;
+char64_t custom;
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (declaration
+    (primitive_type)
+    (identifier))
+  (declaration
+    (primitive_type)
+    (identifier))
+  (declaration
+    (type_identifier)
+    (identifier)))

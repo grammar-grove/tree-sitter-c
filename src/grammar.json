@@ -5823,6 +5823,10 @@
           },
           {
             "type": "STRING",
+            "value": "wchar_t"
+          },
+          {
+            "type": "STRING",
             "value": "ptrdiff_t"
           },
           {
@@ -5888,10 +5892,6 @@
           {
             "type": "STRING",
             "value": "char32_t"
-          },
-          {
-            "type": "STRING",
-            "value": "char64_t"
           }
         ]
       }
@@ -8683,8 +8683,12 @@
                 "type": "FIELD",
                 "name": "value",
                 "content": {
-                  "type": "SYMBOL",
-                  "name": "expression"
+                  "type": "PREC_DYNAMIC",
+                  "value": 1,
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "expression"
+                  }
                 }
               },
               {

@@ -690,6 +690,7 @@ const cGrammar = grammar({
           "void",
           "size_t",
           "ssize_t",
+          "wchar_t",
           "ptrdiff_t",
           "intptr_t",
           "uintptr_t",
@@ -698,7 +699,7 @@ const cGrammar = grammar({
           "max_align_t",
           ...[8, 16, 32, 64].map((n) => `int${n}_t`),
           ...[8, 16, 32, 64].map((n) => `uint${n}_t`),
-          ...[8, 16, 32, 64].map((n) => `char${n}_t`),
+          ...[8, 16, 32].map((n) => `char${n}_t`),
         ),
       ),
 
@@ -1065,7 +1066,10 @@ const cGrammar = grammar({
     sizeof_expression: ($) =>
       prec(
         PREC.SIZEOF,
-        seq("sizeof", choice(field("value", $.expression), seq("(", field("type", $.type_descriptor), ")"))),
+        seq(
+          "sizeof",
+          choice(field("value", prec.dynamic(1, $.expression)), seq("(", field("type", $.type_descriptor), ")")),
+        ),
       ),
 
     alignof_expression: ($) =>
