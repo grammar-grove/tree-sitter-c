@@ -148,8 +148,9 @@ const cGrammar = grammar({
       seq(
         preprocessor("define"),
         field("name", $.identifier),
+        optional($._preproc_gap),
         field("value", optional($.preproc_arg)),
-        token.immediate(/[ \t]*\r?\n/),
+        token.immediate(/\r?\n/),
       ),
 
     preproc_function_def: ($) =>
@@ -157,9 +158,15 @@ const cGrammar = grammar({
         preprocessor("define"),
         field("name", $.identifier),
         field("parameters", $.preproc_params),
+        optional($._preproc_gap),
         field("value", optional($.preproc_arg)),
-        token.immediate(/[ \t]*\r?\n/),
+        token.immediate(/\r?\n/),
       ),
+
+    // The blank before a directive's argument is its own token: left to `extras`, an empty
+    // argument followed by blanks would swallow the next line, and folded into the newline
+    // token it would become part of `preproc_arg`.
+    _preproc_gap: (_) => token.immediate(/[ \t]+/),
 
     // `args...` is the GNU spelling of a named variable argument list
     preproc_params: ($) =>
@@ -177,8 +184,9 @@ const cGrammar = grammar({
     preproc_call: ($) =>
       seq(
         field("directive", $.preproc_directive),
+        optional($._preproc_gap),
         field("argument", optional($.preproc_arg)),
-        token.immediate(/[ \t]*\r?\n/),
+        token.immediate(/\r?\n/),
       ),
 
     ...preprocIf("", ($) => $._block_item),
