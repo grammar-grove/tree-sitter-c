@@ -1229,13 +1229,12 @@ const cGrammar = grammar({
       return token(
         seq(
           optional(/[-\+]/),
-          optional(choice(/0[xX]/, /0[bB]/)),
           choice(
             seq(
               choice(decimalDigits, seq(/0[bB]/, decimalDigits), seq(/0[xX]/, hexDigits)),
               optional(seq(".", optional(hexDigits))),
             ),
-            seq(".", decimalDigits),
+            seq(optional(/0[xX]/), ".", decimalDigits),
           ),
           optional(seq(/[eEpP]/, optional(seq(optional(/[-\+]/), hexDigits)))),
           /[uUlLwWfFbBdD]*/,
