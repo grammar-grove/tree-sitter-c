@@ -1429,3 +1429,27 @@ int x __attribute__((unused)) = 0;
         (argument_list
           (identifier)))
       (number_literal))))
+
+================================================================================
+Unnamed bit-fields
+================================================================================
+
+struct s { int : 3; int a : 1, : 2; };
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (struct_specifier
+    (type_identifier)
+    (field_declaration_list
+      (field_declaration
+        (primitive_type)
+        (bitfield_clause
+          (number_literal)))
+      (field_declaration
+        (primitive_type)
+        (field_identifier)
+        (bitfield_clause
+          (number_literal))
+        (bitfield_clause
+          (number_literal))))))

@@ -869,7 +869,15 @@ const cGrammar = grammar({
       seq($._declaration_specifiers, optional($._field_declaration_declarator), optional($.attribute_specifier), ";"),
     _field_declaration_declarator: ($) =>
       commaSep1(
-        seq(field("declarator", $._field_declarator), repeat($._trailing_macro_modifier), optional($.bitfield_clause)),
+        choice(
+          seq(
+            field("declarator", $._field_declarator),
+            repeat($._trailing_macro_modifier),
+            optional($.bitfield_clause),
+          ),
+          // an unnamed bit-field: `int : 3;`
+          $.bitfield_clause,
+        ),
       ),
 
     bitfield_clause: ($) => seq(":", $.expression),
