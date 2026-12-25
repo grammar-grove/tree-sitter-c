@@ -1,0 +1,6 @@
+__const int a;
+// <- keyword
+__const__ int b;
+// <- keyword
+__volatile int c;
+// <- keyword

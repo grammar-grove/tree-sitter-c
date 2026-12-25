@@ -9,6 +9,8 @@
 "break" @keyword
 "case" @keyword
 "const" @keyword
+"__const" @keyword
+"__const__" @keyword
 "continue" @keyword
 "default" @keyword
 "do" @keyword
@@ -26,6 +28,7 @@
 "typedef" @keyword
 "union" @keyword
 "volatile" @keyword
+"__volatile" @keyword
 "while" @keyword
 "goto" @keyword
 "typeof" @keyword
