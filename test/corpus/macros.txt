@@ -1,0 +1,333 @@
+================================================================================
+Annotation macros before and after the type
+================================================================================
+
+static __init int f(void);
+int __init g(void) { return 0; }
+void __iomem *p;
+char * __user q;
+API_EXPORT int h(void);
+x = (struct s __user *)p;
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (declaration
+    (storage_class_specifier)
+    (macro_modifier)
+    (primitive_type)
+    (function_declarator
+      (identifier)
+      (parameter_list
+        (parameter_declaration
+          (primitive_type)))))
+  (function_definition
+    (primitive_type)
+    (macro_modifier)
+    (function_declarator
+      (identifier)
+      (parameter_list
+        (parameter_declaration
+          (primitive_type))))
+    (compound_statement
+      (return_statement
+        (number_literal))))
+  (declaration
+    (primitive_type)
+    (macro_modifier)
+    (pointer_declarator
+      (identifier)))
+  (declaration
+    (primitive_type)
+    (pointer_declarator
+      (macro_modifier)
+      (identifier)))
+  (declaration
+    (macro_modifier)
+    (primitive_type)
+    (function_declarator
+      (identifier)
+      (parameter_list
+        (parameter_declaration
+          (primitive_type)))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (cast_expression
+        (type_descriptor
+          (struct_specifier
+            (type_identifier))
+          (macro_modifier)
+          (abstract_pointer_declarator))
+        (identifier)))))
+
+================================================================================
+Annotation macros after a declarator
+================================================================================
+
+int a UNUSED;
+int b[4] __aligned;
+void f(void) __noreturn;
+void g(int x) PRINTF(1, 2);
+struct s { uint8_t x __packed; };
+int h(void *p UNUSED);
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (declaration
+    (primitive_type)
+    (identifier)
+    (macro_modifier))
+  (declaration
+    (primitive_type)
+    (array_declarator
+      (identifier)
+      (number_literal))
+    (macro_modifier))
+  (declaration
+    (primitive_type)
+    (function_declarator
+      (identifier)
+      (parameter_list
+        (parameter_declaration
+          (primitive_type)))
+      (macro_modifier)))
+  (declaration
+    (primitive_type)
+    (function_declarator
+      (identifier)
+      (parameter_list
+        (parameter_declaration
+          (primitive_type)
+          (identifier)))
+      (call_expression
+        (identifier)
+        (argument_list
+          (number_literal)
+          (number_literal)))))
+  (struct_specifier
+    (type_identifier)
+    (field_declaration_list
+      (field_declaration
+        (primitive_type)
+        (field_identifier)
+        (macro_modifier))))
+  (declaration
+    (primitive_type)
+    (function_declarator
+      (identifier)
+      (parameter_list
+        (parameter_declaration
+          (primitive_type)
+          (pointer_declarator
+            (identifier))
+          (macro_modifier))))))
+
+================================================================================
+Old style definition returning a pointer
+================================================================================
+
+char *f(a) char *a; { return a; }
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (function_definition
+    (primitive_type)
+    (pointer_declarator
+      (function_declarator
+        (identifier)
+        (parameter_list
+          (identifier))))
+    (declaration
+      (primitive_type)
+      (pointer_declarator
+        (identifier)))
+    (compound_statement
+      (return_statement
+        (identifier)))))
+
+================================================================================
+Type names as macro arguments
+================================================================================
+
+a = container_of(p, struct s, m);
+b = PyMem_New(PyObject *, n);
+c = GLOBAL(const char *, x);
+d = f(a * b, unsigned long);
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (call_expression
+        (identifier)
+        (argument_list
+          (identifier)
+          (type_descriptor
+            (struct_specifier
+              (type_identifier)))
+          (identifier)))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (call_expression
+        (identifier)
+        (argument_list
+          (type_descriptor
+            (type_identifier)
+            (abstract_pointer_declarator))
+          (identifier)))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (call_expression
+        (identifier)
+        (argument_list
+          (type_descriptor
+            (type_qualifier)
+            (primitive_type)
+            (abstract_pointer_declarator))
+          (identifier)))))
+  (expression_statement
+    (assignment_expression
+      (identifier)
+      (call_expression
+        (identifier)
+        (argument_list
+          (binary_expression
+            (identifier)
+            (identifier))
+          (type_descriptor
+            (sized_type_specifier)))))))
+
+================================================================================
+Nullability and GNU qualifiers
+================================================================================
+
+int f(char * _Nullable p, char * _Null_unspecified q, __volatile__ int *r);
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (declaration
+    (primitive_type)
+    (function_declarator
+      (identifier)
+      (parameter_list
+        (parameter_declaration
+          (primitive_type)
+          (pointer_declarator
+            (type_qualifier)
+            (identifier)))
+        (parameter_declaration
+          (primitive_type)
+          (pointer_declarator
+            (type_qualifier)
+            (identifier)))
+        (parameter_declaration
+          (type_qualifier)
+          (primitive_type)
+          (pointer_declarator
+            (identifier)))))))
+
+================================================================================
+Switch without braces
+================================================================================
+
+void f(void) { switch (x) case 1: g(); }
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (function_definition
+    (primitive_type)
+    (function_declarator
+      (identifier)
+      (parameter_list
+        (parameter_declaration
+          (primitive_type))))
+    (compound_statement
+      (switch_statement
+        (parenthesized_expression
+          (identifier))
+        (case_statement
+          (number_literal)
+          (expression_statement
+            (call_expression
+              (identifier)
+              (argument_list))))))))
+
+================================================================================
+Attributes on tags and enumerators
+================================================================================
+
+struct [[packed]] s { int a; };
+enum [[deprecated]] e { q [[deprecated]] = 1, r __attribute__((deprecated)) };
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (struct_specifier
+    (attribute_declaration
+      (attribute
+        (identifier)))
+    (type_identifier)
+    (field_declaration_list
+      (field_declaration
+        (primitive_type)
+        (field_identifier))))
+  (enum_specifier
+    (attribute_declaration
+      (attribute
+        (identifier)))
+    (type_identifier)
+    (enumerator_list
+      (enumerator
+        (identifier)
+        (attribute_declaration
+          (attribute
+            (identifier)))
+        (number_literal))
+      (enumerator
+        (identifier)
+        (attribute_specifier
+          (argument_list
+            (identifier)))))))
+
+================================================================================
+Stray semicolon among fields and a label before the closing brace
+================================================================================
+
+struct s { int a; ; int b; };
+void f(void) { g(); out: }
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (struct_specifier
+    (type_identifier)
+    (field_declaration_list
+      (field_declaration
+        (primitive_type)
+        (field_identifier))
+      (field_declaration
+        (primitive_type)
+        (field_identifier))))
+  (function_definition
+    (primitive_type)
+    (function_declarator
+      (identifier)
+      (parameter_list
+        (parameter_declaration
+          (primitive_type))))
+    (compound_statement
+      (expression_statement
+        (call_expression
+          (identifier)
+          (argument_list)))
+      (labeled_statement
+        (statement_identifier)))))

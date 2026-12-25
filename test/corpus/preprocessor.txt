@@ -696,3 +696,65 @@ Named variadic macro parameter
       (identifier)
       (identifier))
     (preproc_arg)))
+
+================================================================================
+Block comments and strings in macro bodies
+================================================================================
+
+#define S "a /* b"
+#define T(x) f(x, "/*", '*') // trailing
+#define A 1 /* one */ + 2 /* two */
+#define X(a) \
+  do { \
+    a; /* c */ \
+  } while (0)
+#define Q can't
+int z;
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (preproc_def
+    (identifier)
+    (preproc_arg))
+  (preproc_function_def
+    (identifier)
+    (preproc_params
+      (identifier))
+    (preproc_arg)
+    (comment))
+  (preproc_def
+    (identifier)
+    (preproc_arg)
+    (comment))
+  (preproc_function_def
+    (identifier)
+    (preproc_params
+      (identifier))
+    (preproc_arg))
+  (preproc_def
+    (identifier)
+    (preproc_arg))
+  (declaration
+    (primitive_type)
+    (identifier)))
+
+================================================================================
+Conditional operator in a condition
+================================================================================
+
+#if defined(A) && (B ? 1 : 0)
+#endif
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (preproc_if
+    (binary_expression
+      (preproc_defined
+        (identifier))
+      (parenthesized_expression
+        (conditional_expression
+          (identifier)
+          (number_literal)
+          (number_literal))))))

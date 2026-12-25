@@ -18,15 +18,21 @@ pins it by commit. Versions are GitHub tags and releases; it is not published to
 
 ## Known limitations
 
-The grammar parses C source without running the preprocessor, so these leave `ERROR` nodes:
+The grammar parses C source without running the preprocessor. An annotation macro that is a bare name (`__init`,
+`__user`, `UNUSED`, `API_EXPORT`) is read as `macro_modifier`, and a macro argument that can only be a type name (`struct
+s`, `unsigned long`, `PyObject *`) as `type_descriptor`. What remains cannot be told apart without expanding macros:
 
-- Macros used as annotations: `int a UNUSED`, `static int __init f(void)`, `void __iomem *p`, `API_EXPORT int f(void);`,
-  `void f(void) PRINTF(1, 2);`. Whether a bare identifier there is a type, a qualifier or nothing is only known once the
-  macro is expanded.
-- Macros that stand for statements or blocks without a terminating `;`, and macros taking type names or other
-  non-expressions as arguments (`va_arg` and `offsetof` are built in).
-- Conditionals that cut through a construct, such as an `#ifdef` around one branch of an `if`/`else` chain.
+- Three bare words such as `u32 __iomem reg;` or `foo_t x __aligned;` have several readings. The annotation is taken to
+  come before the type, then after the declarator.
+- More than two annotation macros on one side of the type, annotations with arguments in front of a declaration (`API(x)
+  int f(void);`), and annotations between a plain type and `=` (`int x __initdata = 0;` parses, with `x` and
+  `__initdata` in each other's place).
+- Macros that stand for statements or blocks without a terminating `;`, and macros taking declarations, operators or a
+  lone typedef name as arguments (`MUTEX_LOGIC(int x;)`, `intop(+, a, b)`).
+- Conditionals that cut through a construct, such as an `#ifdef` around one branch of an `if`/`else` chain. The grammar
+  would need the preprocessed text to join the halves.
 - C++ code inside `#ifdef __cplusplus`, other than the `extern "C" {` wrapper.
+- Many unclosed `/*` in one file parse in quadratic time: the lexer reads to the end of the file for each.
 - Tags: file-scope variables are tagged at the top level and inside one `#ifdef`/`#ifndef` (the include guard), not in
   deeper conditionals, where the query cannot tell them from locals.
 
